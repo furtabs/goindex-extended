@@ -5988,12 +5988,6 @@ function fileIconName(item) {
 
 function listHeadHtml() {
     return `<div class="drive-list-head">
-      <div>
-        <span>Name</span>
-        <span>Modified</span>
-        <span>Size</span>
-      </div>
-      <div class="drive-col-actions dummyclass">Actions</div>
     </div>`;
 }
 
