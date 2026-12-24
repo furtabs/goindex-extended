@@ -5508,11 +5508,43 @@
 });
 
 
-if (UI.dark_mode) {
-    document.write(
-        '<meta name="theme-color" content="#273139">'
-    );
-}
+document.write(
+    `<meta name="theme-color" content="${UI.dark_mode ? "#060b11" : "#f4f8fb"}">`
+);
+document.write(
+    '<link rel="preconnect" href="https://fonts.googleapis.com">'
+);
+document.write(
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+);
+document.write(
+    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
+);
+var DRIVE_ASSET_BASE = (function() {
+    var src = document.currentScript && document.currentScript.src;
+    if (src) return src.replace(/[^/]+(?:\?.*)?$/, "file/");
+    return "file/";
+})();
+(function() {
+    var faces = [
+        ["L", 300],
+        ["M", 500],
+        ["DB", 600],
+        ["B", 700],
+        ["EB", 800],
+        ["UB", 900]
+    ];
+    var latinRange = "U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F";
+    var jpRange = "U+3000-30FF,U+31F0-31FF,U+4E00-9FFF,U+FF00-FFEF";
+    var css = "";
+    faces.forEach(function(face) {
+        css += "@font-face{font-family:'New Rodin';src:url('" + DRIVE_ASSET_BASE + "NewRodinPro-" + face[0] + "-latin.woff2') format('woff2');font-weight:" + face[1] + ";font-style:normal;font-display:swap;unicode-range:" + latinRange + ";}";
+        css += "@font-face{font-family:'New Rodin';src:url('" + DRIVE_ASSET_BASE + "NewRodinProN-" + face[0] + ".woff2') format('woff2');font-weight:" + face[1] + ";font-style:normal;font-display:swap;unicode-range:" + jpRange + ";}";
+    });
+    document.write("<style>" + css + "</style>");
+    document.write('<link rel="preload" href="' + DRIVE_ASSET_BASE + 'NewRodinPro-EB-latin.woff2" as="font" type="font/woff2" crossorigin>');
+    document.write('<link rel="preload" href="' + DRIVE_ASSET_BASE + 'NewRodinPro-M-latin.woff2" as="font" type="font/woff2" crossorigin>');
+})();
 if (UI.dark_mode) {
     document.write(
         '<link rel="stylesheet" href="//rawcdn.githack.com/cheems/goindex-extended/b46bb643bb1c1314b669142e5e62d96a877b952b/css/mdui_v2_dark.min.css">'
@@ -5544,7 +5576,7 @@ document.write(
     '<script src="//cdn.jsdelivr.net/npm/marked@4.0.0/marked.min.js"></script>'
 );
 document.write(
-    "<style>.mdui-appbar .mdui-toolbar{height:56px;font-size:1pc}.mdui-toolbar>i{opacity:.5}.mdui-toolbar>i{padding:0}.mdui-toolbar>a:hover,a.active,a.mdui-typo-headline{opacity:1}.mdui-container{max-width:980px}.mdui-list-item{transition:none}.mdui-list>.th{background-color:initial}.mdui-list-item>a{width:100%;line-height:3pc}.mdui-list-item{margin:2px 0;padding:0}.mdui-toolbar>a:last-child{opacity:1; color: #000}@media screen and (max-width:980px){.mdui-list-item .mdui-text-right{display:none}.mdui-container{width:100%!important;margin:0}}</style>"
+    "<style>.mdui-appbar .mdui-toolbar{height:56px;font-size:16px}.mdui-toolbar>i{opacity:.5;padding:0}.mdui-toolbar>a:hover,a.active,a.mdui-typo-headline{opacity:1}.mdui-list-item{transition:background .16s ease}.mdui-list>.th{background-color:initial}.mdui-list-item>a{width:100%}.mdui-list-item{margin:0;padding:0}</style>"
 );
 if (UI.dark_mode) {
     document.write(
@@ -5583,138 +5615,267 @@ const nav_style_colors = {
     "deep-orange": { "background-color": "#FF6E40", "color": "#FFF" },
 }
 
+const ui_accent_palette = {
+    red: "#ef4444",
+    pink: "#ec4899",
+    purple: "#a855f7",
+    "deep-purple": "#8b5cf6",
+    indigo: "#6366f1",
+    blue: "#3b82f6",
+    "light-blue": "#0ea5e9",
+    cyan: "#06b6d4",
+    teal: "#14b8a6",
+    green: "#22c55e",
+    "light-green": "#84cc16",
+    lime: "#84cc16",
+    yellow: "#eab308",
+    amber: "#f59e0b",
+    orange: "#f97316",
+    "deep-orange": "#f97316",
+};
+const ui_main_palette = {
+    "blue-grey": "#64748b",
+    red: "#f43f5e",
+    pink: "#f472b6",
+    purple: "#c084fc",
+    "deep-purple": "#a78bfa",
+    indigo: "#818cf8",
+    blue: "#60a5fa",
+    "light-blue": "#38bdf8",
+    cyan: "#22d3ee",
+    teal: "#2dd4bf",
+    green: "#4ade80",
+    "light-green": "#a3e635",
+    lime: "#bef264",
+    yellow: "#facc15",
+    amber: "#fbbf24",
+    orange: "#fb923c",
+    "deep-orange": "#fb7185",
+    brown: "#d6a57a",
+    grey: "#94a3b8",
+};
+const driveAccent = "#38bdf8";
+const driveAccentSoft = "#0ea5e9";
+
 document.write(
-    `<style>.nav-style > a:hover {background-color: ${nav_style_colors[UI.accent_color]["background-color"]}!important; color: ${nav_style_colors[UI.accent_color]["color"]}!important}</style>`
+    `<style>.nav-style > a:hover {background: rgba(56,189,248,.12)!important; color: ${driveAccent}!important}</style>`
 );
 
 document.write(
-    "<style>.dummyclass3{max-width: 570px}@media screen and (max-width:980px){.dummyclass3{display:none}}</style>"
+    "<style>.dummyclass3{max-width:none;display:flex!important;align-items:center;flex-wrap:wrap}</style>"
 );
 document.write(`
 <style>
 :root {
-  --drive-bg: ${UI.dark_mode ? '#11121b' : '#f6f5fa'};
-  --drive-surface: ${UI.dark_mode ? '#1b1c29' : '#ffffff'};
-  --drive-surface-soft: ${UI.dark_mode ? '#222333' : '#f1eff8'};
-  --drive-text: ${UI.dark_mode ? '#f4f1fa' : '#272437'};
-  --drive-muted: ${UI.dark_mode ? '#aaa6ba' : '#777286'};
-  --drive-border: ${UI.dark_mode ? 'rgba(255,255,255,.09)' : '#e9e5f0'};
-  --drive-accent: #a855f7;
-  --drive-accent-strong: #9333ea;
-  --drive-pink: #ec4899;
-  --drive-shadow: ${UI.dark_mode ? '0 12px 36px rgba(0,0,0,.22)' : '0 12px 36px rgba(47,35,74,.07)'};
+  --drive-bg: ${UI.dark_mode ? "#060b11" : "#f4f8fb"};
+  --drive-surface: ${UI.dark_mode ? "rgba(12,20,31,.92)" : "rgba(255,255,255,.94)"};
+  --drive-surface-soft: ${UI.dark_mode ? "#131f2e" : "#e8f1f8"};
+  --drive-text: ${UI.dark_mode ? "#f1f5f9" : "#0c141f"};
+  --drive-muted: ${UI.dark_mode ? "#94a3b8" : "#64748b"};
+  --drive-border: ${UI.dark_mode ? "rgba(148,163,184,.14)" : "rgba(12,20,31,.10)"};
+  --drive-accent: ${driveAccent};
+  --drive-accent-2: ${driveAccentSoft};
+  --drive-shadow: ${UI.dark_mode ? "0 12px 32px -4px rgba(2,6,23,.55), 0 4px 12px -2px rgba(2,6,23,.35)" : "0 12px 32px rgba(12,20,31,.08)"};
+  --drive-radius: 14px;
+  --font-display: "New Rodin", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
 html { background: var(--drive-bg); }
 body {
   margin: 0; min-height: 100vh; color: var(--drive-text);
-  background: var(--drive-bg); font-family: Inter, ui-sans-serif, system-ui,
-  -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 14px; line-height: 1.55; letter-spacing: -.01em;
+  background-color: var(--drive-bg);
+  background-image:
+    radial-gradient(1100px 520px at 14% -8%, rgba(14,165,233,.14), transparent 58%),
+    radial-gradient(900px 460px at 88% 4%, rgba(129,140,248,.09), transparent 52%),
+    radial-gradient(800px 500px at 50% 100%, rgba(14,165,233,.05), transparent 60%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  font-size: 14px; line-height: 1.65; letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, h4, .mdui-typo-headline, .drive-display {
+  font-family: var(--font-display); letter-spacing: -.04em;
+}
+button, input, select, textarea, .mdui-btn, .mdui-select { font-family: var(--font-sans); }
+.material-icons { font-family: "Material Icons" !important; }
 a { color: inherit; }
-.mdui-container { width: min(1180px, calc(100% - 48px)); max-width: 1180px; padding: 28px 0 36px; }
+.mdui-container, .mdui-container-fluid { width: min(1180px, calc(100% - 24px)); max-width: 1180px; padding: 12px 0 16px; margin: 0 auto; }
+.nexmoe-item { background: transparent !important; box-shadow: none !important; }
 #nav {
-  min-height: 68px; height: auto; display: flex; flex-wrap: wrap; gap: 12px;
-  align-items: center; padding: 12px 16px; margin: 0 0 22px;
-  background: var(--drive-surface); border: 1px solid var(--drive-border);
-  border-radius: 18px; box-shadow: var(--drive-shadow);
+  position: sticky; top: 14px; z-index: 20;
+  min-height: 56px; height: auto; display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; padding: 8px 10px; margin: 0 0 10px;
+  background: ${UI.dark_mode ? "rgba(6,11,17,.76)" : "rgba(255,255,255,.82)"}; border: 1px solid var(--drive-border);
+  border-radius: 16px; box-shadow: var(--drive-shadow); backdrop-filter: blur(20px) saturate(180%);
 }
-#nav > select, #nav .mdui-select {
-  max-width: 190px; min-width: 120px; height: 40px; padding: 0 34px 0 12px;
-  color: var(--drive-text); background: var(--drive-surface-soft);
-  border: 1px solid var(--drive-border); border-radius: 10px;
+#nav > select, #nav .mdui-select, #nav div.mdui-select { display: none !important; }
+#nav .mdui-toolbar {
+  min-width: 0; height: auto; flex: 1 1 240px; gap: 4px; padding: 0; margin: 0 !important;
+  background: transparent !important; box-shadow: none !important;
 }
-#nav .mdui-toolbar { min-width: 0; height: auto; flex: 1 1 260px; gap: 5px; }
+#nav .mdui-toolbar > a,
+#nav .mdui-toolbar > a:last-child,
+#nav .mdui-toolbar > a:hover {
+  background: transparent !important; border: 0 !important; color: var(--drive-muted) !important;
+  line-height: 1.3; border-radius: 8px;
+}
+#nav .mdui-toolbar > a.mdui-typo-headline,
+#nav .mdui-toolbar > a.mdui-typo-headline:last-child {
+  color: var(--drive-text) !important;
+}
+#nav .mdui-toolbar > a:hover { color: var(--drive-accent) !important; }
 #nav .mdui-toolbar .mdui-typo-headline {
-  max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: var(--drive-text); font-size: 16px; font-weight: 750; opacity: 1;
+  max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--drive-text) !important; font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -.04em; opacity: 1; padding: 4px 6px; border-radius: 10px;
 }
 #nav .mdui-toolbar .folder:not(.mdui-typo-headline) {
-  max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: var(--drive-muted); font-size: 13px;
+  max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--drive-muted); font-size: 13px; padding: 6px 8px; border-radius: 8px;
 }
-#nav .mdui-toolbar .mdui-icon { color: var(--drive-muted); }
-#search_bar { max-width: 310px !important; width: min(310px, 100%); margin: 0; padding: 0 10px; border-radius: 11px; background: var(--drive-surface-soft); }
-#search_bar .mdui-textfield-input { height: 40px; color: var(--drive-text); }
+#nav .mdui-toolbar .mdui-icon { color: var(--drive-muted); font-size: 18px; }
+#nav .mdui-toolbar-spacer { flex: 1 1 12px; }
+#search_bar {
+  display: flex !important; align-items: center; max-width: 340px !important; width: min(340px, 100%);
+  margin: 0 !important; padding: 0 10px 0 4px !important; min-height: 42px; height: 42px;
+  border-radius: 999px; background: rgba(14,165,233,.08); border: 1px solid var(--drive-border);
+}
+#search_bar .mdui-textfield-icon { position: static !important; margin: 0; }
+#search_bar form { flex: 1 1 auto; min-width: 0; }
+#search_bar .mdui-textfield-input { min-width: 0; height: 40px; padding: 0; }
+#search_bar.mdui-textfield { padding-top: 0; }
+#search_bar .mdui-textfield-input {
+  height: 40px; color: var(--drive-text); border: 0 !important; background: transparent;
+}
 #search_bar .mdui-textfield-input::placeholder { color: var(--drive-muted); }
-#nav .mdui-btn-icon { color: var(--drive-muted); border-radius: 10px; }
-#nav .mdui-btn-icon:hover { color: var(--drive-accent); background: var(--drive-surface-soft); }
-#content, #head_md, #readme_md {
-  overflow: hidden; margin: 0 0 18px; padding: 18px 22px;
-  color: var(--drive-text); background: var(--drive-surface);
-  border: 1px solid var(--drive-border); border-radius: 18px;
-  box-shadow: var(--drive-shadow);
+#search_bar .mdui-textfield-close { display: none !important; }
+#nav .mdui-btn-icon, #list .mdui-btn-icon {
+  color: var(--drive-muted); border-radius: 10px;
 }
-#head_md, #readme_md { padding: 22px 26px !important; }
-#head_md:empty, #readme_md:empty { display: none !important; }
+#nav .mdui-btn-icon:hover, #list .mdui-btn-icon:hover {
+  color: var(--drive-accent); background: color-mix(in srgb, var(--drive-accent) 14%, transparent);
+}
+#readme_md { display: none !important; }
+#content, #head_md {
+  overflow: hidden; margin: 0 0 8px; padding: 2px 4px 4px;
+  color: var(--drive-text);
+  background: ${UI.dark_mode ? "linear-gradient(180deg, rgba(16,26,40,.86) 0%, rgba(11,19,30,.92) 100%)" : "linear-gradient(180deg, #fff 0%, #f7fbfe 100%)"};
+  border: 1px solid var(--drive-border); border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), var(--drive-shadow);
+}
+#head_md { padding: 14px 16px !important; }
+#head_md:empty { display: none !important; }
+.drive-list-head, #list .mdui-list-item {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+}
+.drive-list-head {
+  padding: 4px 8px 2px; color: var(--drive-accent); font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; font-family: var(--font-sans);
+}
+.drive-list-head > div, #list .mdui-list-item > a {
+  display: grid; grid-template-columns: minmax(0,1fr) 168px 108px; align-items: center; min-width: 0;
+}
+.drive-list-head .drive-col-actions, #list .mdui-list-item > div.dummyclass { min-width: 108px; }
+.drive-list-head span:nth-child(2), .drive-list-head span:nth-child(3) { text-align: right; padding-right: 8px; }
+.drive-list-head .drive-col-actions { text-align: right; padding-right: 10px; }
+#list .mdui-list-item > a { cursor: pointer; }
 #list.mdui-list { margin: 0; padding: 0; }
 #list .mdui-list-item {
-  position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto;
-  align-items: center; min-height: 58px; height: auto; margin: 0;
-  padding: 0 8px; color: var(--drive-text); background: transparent;
-  border: 0 !important; border-bottom: 1px solid var(--drive-border) !important;
-  border-radius: 0; transition: background .16s ease, border-radius .16s ease;
+  position: relative; min-height: 0; height: auto; margin: 0 !important;
+  padding: 0 4px !important; color: var(--drive-text); background: transparent;
+  border: 0 !important; border-top: 1px solid var(--drive-border) !important;
+  border-radius: 0;
 }
-#list .mdui-list-item:last-child { border-bottom: 0 !important; }
-#list .mdui-list-item:hover { background: var(--drive-surface-soft); border-radius: 10px; }
+#list .mdui-list-item::before,
+#list .mdui-list-item::after {
+  display: none !important; content: none !important;
+}
+#list .mdui-list-item:hover { background: var(--drive-surface-soft); border-radius: 8px; }
 #list .mdui-list-item > a {
-  display: grid; grid-template-columns: minmax(0,1fr) 160px 105px;
-  align-items: center; min-width: 0; width: 100%; min-height: 58px;
-  line-height: 1.4; color: var(--drive-text); text-decoration: none;
+  min-height: 40px; line-height: 1.3; color: var(--drive-text); text-decoration: none; width: 100%;
 }
 #list .mdui-list-item > a > div:first-child {
   display: flex; align-items: center; min-width: 0; gap: 12px;
-  padding: 0 12px 0 4px; font-size: 14px; font-weight: 600;
+  padding: 0 8px 0 4px; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -.03em;
 }
-#list .mdui-list-item > a > div:first-child .mdui-icon {
-  flex: 0 0 22px; color: var(--drive-accent); font-size: 21px;
+#list .mdui-list-item .drive-file-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; flex: 0 0 28px;
+  background: rgba(56,189,248,.14);
+  color: var(--drive-accent); font-size: 18px;
 }
 #list .mdui-list-item > a > div:nth-child(2),
 #list .mdui-list-item > a > div:nth-child(3) {
-  color: var(--drive-muted); font-size: 12px; white-space: nowrap;
+  color: var(--drive-muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 #list .mdui-list-item > div.dummyclass {
-  display: flex; justify-content: flex-end; align-items: center; gap: 2px;
-  min-width: 96px; padding: 0 4px;
+  display: flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 0 4px;
 }
-#list .mdui-list-item > div.dummyclass .mdui-btn-icon {
-  width: 34px; height: 34px; color: var(--drive-muted); border-radius: 9px;
-}
-#list .mdui-list-item > div.dummyclass .mdui-btn-icon:hover { color: var(--drive-accent); background: var(--drive-surface-soft); }
-#count { margin: 16px 4px 2px; color: var(--drive-muted); font-size: 12px; }
+#list .mdui-list-item > div.dummyclass .mdui-btn-icon { width: 30px; height: 30px; }
+#count { margin: 6px 8px 2px; color: var(--drive-muted); font-size: 12px; font-weight: 600; }
+.drive-loading { padding: 28px 16px 22px; text-align: center; color: var(--drive-muted); }
+.drive-loading-label { margin-top: 12px; font-size: 13px; font-weight: 600; }
+.drive-empty { padding: 48px 16px; text-align: center; color: var(--drive-muted); font-family: var(--font-display); }
+.drive-empty .mdui-icon { display: block; margin: 0 auto 10px; font-size: 36px; color: var(--drive-accent); }
 .mdui-progress { overflow: hidden; height: 4px; border-radius: 99px; background: var(--drive-surface-soft); }
-.mdui-progress-indeterminate { background: linear-gradient(90deg,var(--drive-accent),var(--drive-pink)); }
+.mdui-progress-indeterminate { background: linear-gradient(90deg, var(--drive-accent), var(--drive-accent-2)); }
+.mdui-spinner { color: var(--drive-accent); }
 .mdui-textfield-input, .mdui-textfield-label { color: var(--drive-text); }
 .mdui-textfield-input { border-bottom-color: var(--drive-border); }
-.mdui-btn, .mdui-fab { border-radius: 10px; text-transform: none; font-weight: 650; }
-.mdui-color-theme-accent { background: linear-gradient(135deg,var(--drive-accent),var(--drive-pink)) !important; color: #fff !important; }
-.mdui-dialog, .mdui-menu, .mdui-select-menu { color: var(--drive-text); background: var(--drive-surface); border: 1px solid var(--drive-border); border-radius: 14px; box-shadow: var(--drive-shadow); }
+.mdui-btn, .mdui-fab { border-radius: 10px; text-transform: none; font-family: var(--font-sans); font-weight: 700; letter-spacing: -.01em; }
+.mdui-fab { box-shadow: 0 12px 28px rgba(14,165,233,.28); }
+.mdui-color-theme-accent {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9) !important;
+  color: #041018 !important;
+}
+.mdui-dialog, .mdui-menu, .mdui-select-menu {
+  color: var(--drive-text); background: ${UI.dark_mode ? "#0c141f" : "#fff"};
+  border: 1px solid var(--drive-border); border-radius: 16px; box-shadow: var(--drive-shadow);
+}
+.mdui-dialog-title, .mdui-dialog-content { color: var(--drive-text); }
 .mdui-menu-item > a { color: var(--drive-text); }
 .mdui-menu-item > a:hover { background: var(--drive-surface-soft); }
 .mdui-typo { color: var(--drive-text); }
-.mdui-typo h1,.mdui-typo h2,.mdui-typo h3 { color: var(--drive-text); letter-spacing: -.035em; }
+.mdui-typo h1,.mdui-typo h2,.mdui-typo h3 { color: var(--drive-text); font-family: var(--font-display); letter-spacing: -.04em; }
 .mdui-typo a { color: var(--drive-accent); }
-#editor { min-height: 65vh; border-radius: 12px; }
-#dplayer { overflow: hidden; border-radius: 14px; }
-#imgWrap img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; }
-body > .mdui-container > .mdui-center { color: var(--drive-muted) !important; font-size: 12px; }
-@media (max-width: 760px) {
-  .mdui-container { width: min(100% - 24px, 600px); padding: 12px 0 24px; }
-  #nav { gap: 8px; padding: 10px; margin-bottom: 12px; border-radius: 14px; }
+.mdui-typo pre, .mdui-typo code { background: var(--drive-surface-soft); border-radius: 8px; }
+#editor { min-height: 65vh; border-radius: 14px; overflow: hidden; }
+#dplayer { overflow: hidden; border-radius: 16px; }
+#imgWrap img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 14px; }
+.drive-preview-meta { display: grid; gap: 12px; margin-top: 16px; }
+.drive-preview-meta .mdui-textfield { margin: 0; padding: 10px 12px 6px; background: var(--drive-surface-soft); border-radius: 12px; }
+.drive-preview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
+audio.mdui-center { width: min(100%, 560px); display: block; margin: 12px auto; }
+body > .mdui-container > .mdui-center { display: none !important; }
+@media screen and (max-width: 980px) {
+  #nav .mdui-toolbar > a,
+  #nav .mdui-toolbar > i,
+  #nav .mdui-toolbar > a:last-child {
+    display: inline-flex !important;
+  }
+}
+@media (max-width: 860px) {
+  .mdui-container, .mdui-container-fluid { width: min(100% - 16px, 720px); padding: 8px 0 12px; }
+  #nav { top: 6px; gap: 6px; padding: 8px; margin-bottom: 8px; border-radius: 14px; }
   #nav .mdui-toolbar { order: 3; flex-basis: 100%; padding: 0 2px; }
-  #nav .mdui-toolbar .mdui-typo-headline { max-width: 42vw; }
-  #search_bar { flex: 1 1 150px; max-width: none !important; }
-  #content, #head_md, #readme_md { padding: 12px; margin-bottom: 12px; border-radius: 14px; }
-  #list .mdui-list-item { grid-template-columns: minmax(0,1fr); padding: 0 4px; }
-  #list .mdui-list-item > a { grid-template-columns: minmax(0,1fr) auto; min-height: 54px; }
-  #list .mdui-list-item > a > div:first-child { grid-column: 1 / -1; padding: 10px 6px 2px; }
-  #list .mdui-list-item > a > div:nth-child(2) { display: none; }
-  #list .mdui-list-item > a > div:nth-child(3) { padding: 0 6px 8px 40px; }
-  #list .mdui-list-item > div.dummyclass { position: absolute; right: 2px; top: 7px; }
+  #nav .mdui-toolbar .mdui-typo-headline { max-width: 70vw; }
+  #search_bar { flex: 1 1 160px; max-width: none !important; }
+  #content, #head_md { padding: 4px; margin-bottom: 8px; border-radius: 14px; }
+  .drive-list-head { display: none; }
+  #list .mdui-list-item { grid-template-columns: minmax(0,1fr); padding: 0 2px; }
+  #list .mdui-list-item > a { grid-template-columns: minmax(0,1fr) auto; min-height: 40px; }
+  #list .mdui-list-item > a > div:first-child { grid-column: 1 / -1; padding: 6px 86px 2px 2px; }
+  #list .mdui-list-item > a > div:nth-child(2) { display: none !important; }
+  #list .mdui-list-item > a > div:nth-child(3) { display: block !important; padding: 0 4px 6px 38px; }
+  #list .mdui-list-item > a > div:nth-child(3):empty,
+  #list .mdui-list-item:not(.file) > a > div:nth-child(3) { display: none !important; }
+  #list .mdui-list-item:not(.file) > a > div:first-child { padding-bottom: 6px; }
+  #list .mdui-list-item > div.dummyclass { position: absolute; right: 2px; top: 6px; min-width: 0; }
   #list .mdui-list-item > div.dummyclass .mdui-btn-icon { width: 30px; height: 30px; }
 }
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
 </style>`);
 
 function init() {
@@ -5725,29 +5886,15 @@ function init() {
     var html = `
 <div class="mdui-container">
 	<div class="mdui-container-fluid">
-		<div id="nav" class="mdui-toolbar nexmoe-item nav-style"> </div>
+		<div id="nav" class="nav-style"> </div>
     </div>
 	<div class="mdui-container-fluid">
-		<div id="head_md" class="mdui-typo nexmoe-item" style="display:none;padding: 20px 0;"></div>
-		<div id="content" class="nexmoe-item"></div>
-	 	<div id="readme_md" class="mdui-typo nexmoe-item" style="display:none; padding: 20px 0;"></div>
+		<div id="head_md" class="mdui-typo" style="display:none;"></div>
+		<div id="content"></div>
+	 	<div id="readme_md" class="mdui-typo" style="display:none;"></div>
   </div>
-  <div class="mdui-center mdui-text-center mdui-text-color-blue-grey-5001" style="margin-bottom: 20px">${UI.footer_text}</div>
-  `;
-    if (UI.credits) {
-        html += `
-    <div style="margin-bottom: 20px" class="mdui-center mdui-text-center">
-      <a href="https://github.com/cheems/goindex-extended" target="_blank">
-        <img src="https://img.shields.io/static/v1?label=cheems&amp;message=goindex-extended&amp;color=1E89F2&amp;labelColor=374455&amp;logo=github" alt="cheems - goindex-extended">
-      </a>
-    </div>
     </div>
     `
-    } else {
-        html += `
-    </div>
-    `
-    }
     $("body").html(html);
 }
 const Os = {
@@ -5823,20 +5970,49 @@ function title(path) {
     }
 }
 
+function fileIconName(item) {
+    if (!item) return "insert_drive_file";
+    if (item.mimeType == "application/vnd.google-apps.folder") return "folder";
+    const ext = String(item.name || "").split(".").pop().toLowerCase();
+    if ("|bmp|jpg|jpeg|png|gif|webp|svg|ico|".indexOf(`|${ext}|`) >= 0) return "image";
+    if ("|mp4|webm|avi|mpg|mpeg|mkv|rm|rmvb|mov|wmv|asf|ts|flv|".indexOf(`|${ext}|`) >= 0) return "movie";
+    if ("|mp3|flac|wav|ogg|m4a|aac|".indexOf(`|${ext}|`) >= 0) return "audiotrack";
+    if ("|zip|rar|7z|tar|gz|bz2|xz|".indexOf(`|${ext}|`) >= 0) return "archive";
+    if ("|pdf|".indexOf(`|${ext}|`) >= 0) return "picture_as_pdf";
+    if ("|html|php|css|go|java|js|json|xml|yml|yaml|ts|tsx|jsx|py|c|cpp|h|sh|".indexOf(`|${ext}|`) >= 0) return "code";
+    if ("|txt|md|rtf|doc|docx|odt|".indexOf(`|${ext}|`) >= 0) return "description";
+    if ("|xls|xlsx|csv|ods|".indexOf(`|${ext}|`) >= 0) return "table_chart";
+    if ("|ppt|pptx|odp|".indexOf(`|${ext}|`) >= 0) return "slideshow";
+    return "insert_drive_file";
+}
+
+function listHeadHtml() {
+    return `<div class="drive-list-head">
+      <div>
+        <span>Name</span>
+        <span>Modified</span>
+        <span>Size</span>
+      </div>
+      <div class="drive-col-actions dummyclass">Actions</div>
+    </div>`;
+}
+
+function copyLink(value) {
+    copyToClipboard(value);
+    if (window.mdui && mdui.snackbar) {
+        mdui.snackbar({ message: "Link copied", timeout: 1800 });
+    }
+}
+
 function nav(path) {
     var model = window.MODEL;
     var html = "";
     var cur = window.current_drive_order || 0;
-    var names = window.drive_names;
-    html += `<select class="mdui-select" onchange="window.location.href=this.value" mdui-select style="overflow:visible;">`;
-    names.forEach((name, idx) => {
-        html += `<option value="/${idx}:/"  ${
-      idx === cur ? 'selected="selected"' : ""
-    } >${name}</option>`;
-    });
-    html += `</select><div class="mdui-toolbar nav-style dummyclass3" style="margin-top:0px!important">`;
-    html += `<a href="/${cur}:/" class="mdui-typo-headline folder" style="background-color:transparent">${document.siteName}</a>`;
-    if (!model.is_search_page) {
+    html += `<div class="mdui-toolbar nav-style dummyclass3">`;
+    html += `<a href="/${cur}:/" class="mdui-typo-headline folder">${document.siteName}</a>`;
+    if (model.is_search_page) {
+        html += `<i class="mdui-icon material-icons folder">chevron_right</i><span class="folder">Search</span>`;
+    } else {
         var arr = path.trim("/").split("/");
         var p = "/";
         if (arr.length > 1) {
@@ -5848,24 +6024,20 @@ function nav(path) {
                 if (n == "") {
                     break;
                 }
-                html += `<i class="mdui-icon material-icons mdui-icon-dark folder" style="margin:0;">chevron_right</i><a class="folder" style="background-color:transparent;max-width:230px" href="/${cur}:${p}">${n}</a>`;
+                html += `<i class="mdui-icon material-icons folder">chevron_right</i><a class="folder" href="/${cur}:${p}">${n}</a>`;
             }
         }
     }
     html += `</div>`;
     var search_text = model.is_search_page ? model.q || "" : "";
-    const isMobile = Os.isMobile;
     var search_bar = `<div class="mdui-toolbar-spacer"></div>
-        <div id="search_bar" class="mdui-textfield mdui-textfield-expandable mdui-float-right ${
-          model.is_search_page ? "mdui-textfield-expanded" : ""
-        }" style="max-width:${isMobile ? 300 : 400}px">
-            <button class="mdui-textfield-icon mdui-btn mdui-btn-icon" onclick="if($('#search_bar').hasClass('mdui-textfield-expanded') && $('#search_bar_form>input').val()) $('#search_bar_form').submit(); $('.mdui-select').addClass('hidedropdown');">
+        <div id="search_bar" class="mdui-textfield mdui-textfield-expanded">
+            <button class="mdui-textfield-icon mdui-btn mdui-btn-icon" title="Search" onclick="if($('#search_bar_form>input').val()) $('#search_bar_form').submit();">
                 <i class="mdui-icon material-icons">search</i>
             </button>
             <form id="search_bar_form" method="get" action="/${cur}:search">
-            <input class="mdui-textfield-input" type="text" name="q" placeholder="Search in current index" value="${search_text}"/>
+            <input class="mdui-textfield-input" type="text" name="q" placeholder="Search files and folders" value="${search_text}"/>
             </form>
-            <button class="mdui-textfield-close mdui-btn mdui-btn-icon" onclick="$('.mdui-select').removeClass('hidedropdown');"><i class="mdui-icon material-icons">close</i></button>
         </div>
         <button class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass2" title="Submit a Mod" onclick="window.open('${UI.helpURL}','_blank')">
           <i class="mdui-icon material-icons">file_upload</i>
@@ -5908,19 +6080,14 @@ function requestSearch(params, resultCallback) {
 
 function list(path) {
     var content = `
-	    </li> 
-	  </ul> 
-	 </div> 
-	 <div class="mdui-row"> 
-	  <ul id="list" class="mdui-list"> 
-	  </ul> 
-	  <div id="count" class="mdui-hidden mdui-center mdui-text-center mdui-m-b-3 mdui-typo-subheading mdui-text-color-blue-grey-500">Total <span class="number"></span> item(s)</div>
-	 </div>
+	 ${listHeadHtml()}
+	  <ul id="list" class="mdui-list"></ul>
+	  <div id="count" class="mdui-hidden mdui-center mdui-text-center">Total <span class="number"></span> item(s)</div>
 	`;
     $("#content").html(content);
     var password = localStorage.getItem("password" + path);
     $("#list").html(
-        `<div class="mdui-progress"><div class="mdui-progress-indeterminate"></div></div>`
+        `<div class="drive-loading"><div class="mdui-progress"><div class="mdui-progress-indeterminate"></div></div><div class="drive-loading-label">Loading files…</div></div>`
     );
     $("#readme_md").hide().html("");
     $("#head_md").hide().html("");
@@ -5978,12 +6145,45 @@ function list(path) {
         successResultCallback,
         function(path) {
             $("#spinner").remove();
-            var pass = prompt("Directory encrypted, Please enter the Password", "");
-            localStorage.setItem("password" + path, pass);
-            if (pass != null && pass != "") {
-                list(path);
+            $("#list").html(`<div class="drive-empty"><i class="mdui-icon material-icons">lock</i>This folder is password protected</div>`);
+            if (window.mdui && mdui.dialog) {
+                mdui.dialog({
+                    title: "Password required",
+                    content: `<div class="mdui-textfield"><label class="mdui-textfield-label">Enter the folder password</label><input class="mdui-textfield-input" id="drive-folder-pass" type="password" autocomplete="current-password"></div>`,
+                    modal: true,
+                    history: false,
+                    buttons: [{
+                            text: "Cancel",
+                            onClick: function() {
+                                history.go(-1);
+                            }
+                        },
+                        {
+                            text: "Unlock",
+                            onClick: function() {
+                                var pass = $("#drive-folder-pass").val();
+                                localStorage.setItem("password" + path, pass);
+                                if (pass) {
+                                    list(path);
+                                } else {
+                                    history.go(-1);
+                                }
+                            }
+                        }
+                    ],
+                    onOpened: function() {
+                        mdui.updateTextFields();
+                        $("#drive-folder-pass").focus();
+                    }
+                });
             } else {
-                history.go(-1);
+                var pass = prompt("Directory encrypted, Please enter the Password", "");
+                localStorage.setItem("password" + path, pass);
+                if (pass != null && pass != "") {
+                    list(path);
+                } else {
+                    history.go(-1);
+                }
             }
         }
     );
@@ -6005,18 +6205,18 @@ function append_files_to_list(path, files) {
         item.size = formatFileSize(item.size);
         if (item.mimeType == "application/vnd.google-apps.folder") {
             html += `<li class="mdui-list-item mdui-ripple"><a href="${p}" class="folder">
-	            <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate" title="${item.name}">
-	            <i class="mdui-icon material-icons">folder_open</i>
+	            <div class="mdui-text-truncate" title="${item.name}">
+	            <i class="mdui-icon material-icons drive-file-icon">${fileIconName(item)}</i>
 	              ${item.name}
 	            </div>
-	            <div class="mdui-col-sm-3 mdui-text-right">${item["modifiedTime"]}</div>
-	            <div class="mdui-col-sm-2 mdui-text-right">${item["size"]}</div>
+	            <div class="mdui-text-right">${item["modifiedTime"]}</div>
+	            <div class="mdui-text-right">${item["size"]}</div>
 	            </a>
-              <div class="mdui-col-sm-2 mdui-text-right dummyclass">
-	              <button onclick="window.open('${p}','_blank')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" style="float: right;">
+              <div class="mdui-text-right dummyclass">
+	              <button onclick="window.open('${p}','_blank')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" title="Open in new tab">
                   <i class="mdui-icon material-icons dummyclass">launch</i>
                 </button>
-                <button onclick="(function setClipboard(value) {var tempInput = document.createElement('input');tempInput.style = 'position: absolute; left: -1000px; top: -1000px';tempInput.value = value;document.body.appendChild(tempInput);tempInput.select();document.execCommand('copy');document.body.removeChild(tempInput);})(window.location.protocol + '//' + window.location.hostname + '${p}')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" style="float: right;">
+                <button onclick="copyLink(window.location.protocol + '//' + window.location.hostname + '${p}')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" title="Copy link">
                   <i class="mdui-icon material-icons dummyclass">content_copy</i>
                 </button>
               </div>
@@ -6026,11 +6226,6 @@ function append_files_to_list(path, files) {
             var ddl_link = p;
             const filepath = path + item.name;
             var c = "file";
-            if (is_lastpage_loaded && item.name == "README.md" && !UI.hide_readme_md) {
-                get_file(p, item, function(data) {
-                    markdown("#readme_md", data);
-                });
-            }
             if (item.name == "HEAD.md" && !UI.hide_head_md) {
                 get_file(p, item, function(data) {
                     markdown("#head_md", data);
@@ -6050,21 +6245,21 @@ function append_files_to_list(path, files) {
                 item["size"] = "— — —";
             }
             html += `<li class="mdui-list-item file mdui-ripple" target="_blank"><a gd-type="${item.mimeType}" href="${p}" class="${c}">
-	          <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate" title="${item.name}">
-	          <i class="mdui-icon material-icons">insert_drive_file</i>
+	          <div class="mdui-text-truncate" title="${item.name}">
+	          <i class="mdui-icon material-icons drive-file-icon">${fileIconName(item)}</i>
 	            ${item.name}
 	          </div>
-	          <div class="mdui-col-sm-3 mdui-text-right">${item["modifiedTime"]}</div>
-	          <div class="mdui-col-sm-2 mdui-text-right">${item["size"]}</div>
+	          <div class="mdui-text-right">${item["modifiedTime"]}</div>
+	          <div class="mdui-text-right">${item["size"]}</div>
 	          </a>
-            <div class="mdui-col-sm-2 mdui-text-right dummyclass">
-	            <button onclick="window.open('${ddl_link}','_self')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" style="float: right;">
+            <div class="mdui-text-right dummyclass">
+	            <button onclick="window.open('${ddl_link}','_self')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" title="Download">
                 <i class="mdui-icon material-icons dummyclass">file_download</i>
               </button>
-              <button onclick="window.open('${p}','_blank')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" style="float: right;">
+              <button onclick="window.open('${p}','_blank')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" title="Open in new tab">
                 <i class="mdui-icon material-icons dummyclass">launch</i>
               </button>
-              <button onclick="(function setClipboard(value) {var tempInput = document.createElement('input');tempInput.style = 'position: absolute; left: -1000px; top: -1000px';tempInput.value = value;document.body.appendChild(tempInput);tempInput.select();document.execCommand('copy');document.body.removeChild(tempInput);})(window.location.protocol + '//' + window.location.hostname + '${ddl_link}')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" style="float: right;">
+              <button onclick="copyLink(window.location.protocol + '//' + window.location.hostname + '${ddl_link}')" class="mdui-textfield-icon mdui-btn mdui-btn-icon dummyclass" title="Copy link">
                 <i class="mdui-icon material-icons dummyclass">content_copy</i>
               </button>
             </div>
@@ -6088,28 +6283,32 @@ function append_files_to_list(path, files) {
         }
         localStorage.setItem(path, JSON.stringify(new_children));
     }
-    $list.html(($list.data("curPageIndex") == "0" ? "" : $list.html()) + html);
+    if ($list.data("curPageIndex") == "0") {
+        $list.html(html);
+    } else {
+        $list.append(html);
+    }
     if (is_lastpage_loaded) {
+        var itemCount = $list.find("li.mdui-list-item").length;
+        if (itemCount === 0) {
+            $list.html(`<div class="drive-empty"><i class="mdui-icon material-icons">folder_open</i>This folder is empty</div>`);
+        }
         $("#count")
             .removeClass("mdui-hidden")
             .find(".number")
-            .text($list.find("li.mdui-list-item").length);
+            .text(itemCount);
     }
 }
 
 function render_search_result_list() {
     var content = `
-	<div id="head_md" class="mdui-typo" style="display:none;padding: 20px 0;"></div>
-	 <div class="mdui-row"> 
-	  <ul id="list" class="mdui-list"> 
-	  </ul> 
-	  <div id="count" class="mdui-hidden mdui-center mdui-text-center mdui-m-b-3 mdui-typo-subheading mdui-text-color-blue-grey-500">Total <span class="number"></span> item(s)</div>
-	 </div>
-	 <div id="readme_md" class="mdui-typo" style="display:none; padding: 20px 0;"></div>
+	 ${listHeadHtml()}
+	  <ul id="list" class="mdui-list"></ul>
+	  <div id="count" class="mdui-hidden mdui-center mdui-text-center">Total <span class="number"></span> item(s)</div>
 	`;
     $("#content").html(content);
     $("#list").html(
-        `<div class="mdui-progress"><div class="mdui-progress-indeterminate"></div></div>`
+        `<div class="drive-loading"><div class="mdui-progress"><div class="mdui-progress-indeterminate"></div></div><div class="drive-loading-label">Searching…</div></div>`
     );
     $("#readme_md").hide().html("");
     $("#head_md").hide().html("");
@@ -6176,13 +6375,14 @@ function append_search_result_to_list(files) {
         item.size = formatFileSize(item.size);
         if (item.mimeType == "application/vnd.google-apps.folder") {
             html += `<li class="mdui-list-item mdui-ripple"><a id="${item["id"]}" onclick="onSearchResultItemClick(this)" class="folder">
-	            <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate" title="${item.name}">
-	            <i class="mdui-icon material-icons">folder_open</i>
+	            <div class="mdui-text-truncate" title="${item.name}">
+	            <i class="mdui-icon material-icons drive-file-icon">${fileIconName(item)}</i>
 	              ${item.name}
 	            </div>
-	            <div class="mdui-col-sm-3 mdui-text-right">${item["modifiedTime"]}</div>
-	            <div class="mdui-col-sm-2 mdui-text-right">${item["size"]}</div>
+	            <div class="mdui-text-right">${item["modifiedTime"]}</div>
+	            <div class="mdui-text-right">${item["size"]}</div>
 	            </a>
+              <div class="dummyclass"></div>
 	        </li>`;
         } else {
             var c = "file";
@@ -6198,22 +6398,31 @@ function append_search_result_to_list(files) {
                 item["size"] = "— — —";
             }
             html += `<li class="mdui-list-item file mdui-ripple" target="_blank"><a id="${item["id"]}" gd-type="${item.mimeType}" onclick="onSearchResultItemClick(this)" class="${c}">
-	          <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate" title="${item.name}">
-	          <i class="mdui-icon material-icons">insert_drive_file</i>
+	          <div class="mdui-text-truncate" title="${item.name}">
+	          <i class="mdui-icon material-icons drive-file-icon">${fileIconName(item)}</i>
 	            ${item.name}
 	          </div>
-	          <div class="mdui-col-sm-3 mdui-text-right">${item["modifiedTime"]}</div>
-	          <div class="mdui-col-sm-2 mdui-text-right">${item["size"]}</div>
+	          <div class="mdui-text-right">${item["modifiedTime"]}</div>
+	          <div class="mdui-text-right">${item["size"]}</div>
 	          </a>
+            <div class="dummyclass"></div>
 	      </li>`;
         }
     }
-    $list.html(($list.data("curPageIndex") == "0" ? "" : $list.html()) + html);
+    if ($list.data("curPageIndex") == "0") {
+        $list.html(html);
+    } else {
+        $list.append(html);
+    }
     if (is_lastpage_loaded) {
+        var itemCount = $list.find("li.mdui-list-item").length;
+        if (itemCount === 0) {
+            $list.html(`<div class="drive-empty"><i class="mdui-icon material-icons">search</i>No matching files</div>`);
+        }
         $("#count")
             .removeClass("mdui-hidden")
             .find(".number")
-            .text($list.find("li.mdui-list-item").length);
+            .text(itemCount);
     }
 }
 
@@ -6325,16 +6534,16 @@ function file_code(path) {
     var ext = name.split(".").pop().toLowerCase();
     var href = window.location.origin + path;
     var content = `
-<div class="mdui-container">
 <pre id="editor" ></pre>
-</div>
+<div class="drive-preview-meta">
 <div class="mdui-textfield">
 	<label class="mdui-textfield-label">File Name</label>
-	<input class="mdui-textfield-input" type="text" value="${file_name}"/>
+	<input class="mdui-textfield-input" type="text" value="${file_name}" readonly/>
 </div>
 <div class="mdui-textfield">
 	<label class="mdui-textfield-label">Download Link</label>
-	<input class="mdui-textfield-input" type="text" value="${href}"/>
+	<input class="mdui-textfield-input" type="text" value="${href}" readonly/>
+</div>
 </div>
 <a href="${href}" class="mdui-fab mdui-fab-fixed mdui-ripple mdui-color-theme-accent"><i class="mdui-icon material-icons">file_download</i></a>
 
@@ -6397,20 +6606,18 @@ function file_video(path) {
       </button>
       <ul class="mdui-menu" id="player-items">${player_items}</ul>`;
     const content = `
-<div class="mdui-container-fluid">
-	<br>
 	<div class="mdui-video-fluid mdui-center" id="dplayer"></div>
-	<br>${playBtn}
-	<!-- ???? -->
+	<div class="drive-preview-actions">${playBtn}</div>
+  <div class="drive-preview-meta">
   <div class="mdui-textfield">
 	  <label class="mdui-textfield-label">File Name</label>
-	  <input class="mdui-textfield-input" type="text" value="${file_name}"/>
+	  <input class="mdui-textfield-input" type="text" value="${file_name}" readonly/>
   </div>
 	<div class="mdui-textfield">
 	  <label class="mdui-textfield-label">Download Link</label>
-	  <input class="mdui-textfield-input" type="text" value="${url}"/>
+	  <input class="mdui-textfield-input" type="text" value="${url}" readonly/>
 	</div>
-</div>
+  </div>
 <a href="${url}" class="mdui-fab mdui-fab-fixed mdui-ripple mdui-color-theme-accent"><i class="mdui-icon material-icons">file_download</i></a>
 	`;
     $("#content").html(content);
@@ -6435,22 +6642,19 @@ function file_audio(path) {
     var url = window.location.origin + path;
     var file_name = decodeURIComponent(path.trim("/").split("/").slice(-1)[0].replaceAll("%5C%5C", "%5C"));
     var content = `
-<div class="mdui-container-fluid">
-	<br>
 	<audio class="mdui-center" preload controls>
-	  <source src="${url}"">
+	  <source src="${url}">
 	</audio>
-	<br>
-	<!-- ???? -->
+  <div class="drive-preview-meta">
   <div class="mdui-textfield">
 	  <label class="mdui-textfield-label">File Name</label>
-	  <input class="mdui-textfield-input" type="text" value="${file_name}"/>
+	  <input class="mdui-textfield-input" type="text" value="${file_name}" readonly/>
   </div>
 	<div class="mdui-textfield">
 	  <label class="mdui-textfield-label">Download Link</label>
-	  <input class="mdui-textfield-input" type="text" value="${url}"/>
+	  <input class="mdui-textfield-input" type="text" value="${url}" readonly/>
 	</div>
-</div>
+  </div>
 <a href="${url}" class="mdui-fab mdui-fab-fixed mdui-ripple mdui-color-theme-accent"><i class="mdui-icon material-icons">file_download</i></a>
 	`;
     $("#content").html(content);
@@ -6464,24 +6668,20 @@ function file_pdf(path) {
     );
     var display_name = decodeURIComponent(path.trim("/").split("/").slice(-1)[0].replaceAll("%5C%5C", "%5C"));
     var content = `
-	<object data="${inline_url}" type="application/pdf" name="${file_name}" style="width:100%;height:94vh;"><embed src="${inline_url}" type="application/pdf"/></object>
-  <br>
-	<!-- ???? -->
+	<object data="${inline_url}" type="application/pdf" name="${file_name}" style="width:100%;height:78vh;border-radius:14px;"><embed src="${inline_url}" type="application/pdf"/></object>
+  <div class="drive-preview-meta">
   <div class="mdui-textfield">
 	  <label class="mdui-textfield-label">File Name</label>
-	  <input class="mdui-textfield-input" type="text" value="${display_name}"/>
+	  <input class="mdui-textfield-input" type="text" value="${display_name}" readonly/>
   </div>
 	<div class="mdui-textfield">
 	  <label class="mdui-textfield-label">Download Link</label>
-	  <input class="mdui-textfield-input" type="text" value="${url}"/>
+	  <input class="mdui-textfield-input" type="text" value="${url}" readonly/>
 	</div>
+  </div>
   <a href="${url}" class="mdui-fab mdui-fab-fixed mdui-ripple mdui-color-theme-accent"><i class="mdui-icon material-icons">file_download</i></a>
 	`;
-    $("#content")
-        .removeClass("mdui-container")
-        .addClass("mdui-container-fluid")
-        .css({ padding: 0 })
-        .html(content);
+    $("#content").html(content);
 }
 
 function file_image(path) {
@@ -6508,45 +6708,36 @@ function file_image(path) {
             let prev_child = cur - 1 > -1 ? target_children[cur - 1] : null;
             let next_child = cur + 1 < len ? target_children[cur + 1] : null;
             targetText = `
-            <div class="mdui-container">
-                <div class="mdui-row-xs-2 mdui-m-b-1">
-                    <div class="mdui-col">
+            <div class="drive-preview-actions">
                         ${
                           prev_child
                             ? `<button id="leftBtn" data-filepath="${prev_child}" class="mdui-btn mdui-btn-block mdui-color-theme-accent mdui-ripple">Previous</button>`
                             : `<button class="mdui-btn mdui-btn-block mdui-color-theme-accent mdui-ripple" disabled>Previous</button>`
                         }
-                    </div>
-                    <div class="mdui-col">
                         ${
                           next_child
                             ? `<button id="rightBtn" data-filepath="${next_child}" class="mdui-btn mdui-btn-block mdui-color-theme-accent mdui-ripple">Next</button>`
                             : `<button class="mdui-btn mdui-btn-block mdui-color-theme-accent mdui-ripple" disabled>Next</button>`
                         }
-                    </div> 
-                </div>
             </div>
             `;
     }
   }
   var content = `
-<div class="mdui-container-fluid">
-    <br>
     <div id="imgWrap">
         ${targetText}
 	    <img class="mdui-img-fluid" src="${url}"/>
     </div>
-	<br>
+  <div class="drive-preview-meta">
   <div class="mdui-textfield">
 	  <label class="mdui-textfield-label">File Name</label>
-	  <input class="mdui-textfield-input" type="text" value="${file_name}"/>
+	  <input class="mdui-textfield-input" type="text" value="${file_name}" readonly/>
   </div>
 	<div class="mdui-textfield">
 	  <label class="mdui-textfield-label">Download Link</label>
-	  <input class="mdui-textfield-input" type="text" value="${url}"/>
+	  <input class="mdui-textfield-input" type="text" value="${url}" readonly/>
 	</div>
-        <br>
-</div>
+  </div>
 <a href="${url}" class="mdui-fab mdui-fab-fixed mdui-ripple mdui-color-theme-accent"><i class="mdui-icon material-icons">file_download</i></a>
     `;
   $("#content").html(content);
